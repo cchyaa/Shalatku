@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun TasbihScreen(
     count: Int,
+    rounds: Int,
     onIncrement: () -> Unit,
     onReset: () -> Unit,
     modifier: Modifier = Modifier
@@ -35,6 +36,7 @@ fun TasbihScreen(
         Text("Tasbih", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(16.dp))
         Text("$count", style = MaterialTheme.typography.displayLarge)
+        Text("Putaran: $rounds", style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(24.dp))
         Button(onClick = onIncrement) { Text("+1") }
         Spacer(Modifier.height(8.dp))
