@@ -12,12 +12,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.Button
 
 @Composable
 fun TrackerScreen(
     prayers: List<Prayer>,
     donePrayers: List<String>,
     onToggle: (String) -> Unit,
+    onClear: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(modifier.padding(16.dp)) {
@@ -36,5 +38,8 @@ fun TrackerScreen(
                 Text(prayer.name, style = MaterialTheme.typography.titleMedium)
             }
         }
+
+        Spacer(Modifier.height(16.dp))
+        Button(onClick = onClear) { Text("Clear all") }
     }
 }

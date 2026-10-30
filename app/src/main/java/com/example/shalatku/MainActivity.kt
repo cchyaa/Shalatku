@@ -72,6 +72,7 @@ fun ShalatkuApp(viewModel: SalatKuViewModel = viewModel()) {
                 prayers = samplePrayers,
                 donePrayers = viewModel.donePrayers,
                 onToggle = viewModel::togglePrayer,
+                onClear = viewModel::clearPrayers,
                 modifier = contentModifier
             )
             2 -> TasbihScreen(

@@ -40,6 +40,10 @@ class SalatKuViewModel : ViewModel() {
         if (name in _donePrayers) _donePrayers.remove(name) else _donePrayers.add(name)
     }
 
+    fun clearPrayers() {
+        _donePrayers.clear()
+    }
+
     fun selectDay(index: Int) {
         selectedDay = index
     }
