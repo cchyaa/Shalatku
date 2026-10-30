@@ -70,7 +70,12 @@ fun ShalatkuApp(viewModel: SalatKuViewModel = viewModel()) {
     ) { padding ->
         val contentModifier = Modifier.padding(padding)
         when (selected) {
-            0 -> HomeScreen(uiState.prayers, contentModifier)
+            0 -> HomeScreen(
+                prayers = uiState.prayers,
+                prayerTimes = uiState.prayerTimes,
+                onRefreshPrayerTimes = viewModel::loadPrayerTimes,
+                modifier = contentModifier
+            )
             1 -> TrackerScreen(
                 prayers = uiState.prayers,
                 donePrayers = uiState.donePrayers,

@@ -5,11 +5,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class SalatKuViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(SalatKuUiState())
     val uiState: StateFlow<SalatKuUiState> = _uiState.asStateFlow()
+    private var loadCount = 0
 
     fun togglePrayer(name: String) {
         _uiState.update { state ->
@@ -47,5 +51,23 @@ class SalatKuViewModel : ViewModel() {
 
     fun setRoundSize(size: Int) {
         _uiState.update { it.copy(roundSize = size, tasbihCount = 0) }
+    }
+
+    fun loadPrayerTimes() {
+        if (_uiState.value.prayerTimes is PrayerTimesUiState.Loading) return
+
+        loadCount++
+        val attempt = loadCount
+        _uiState.update { it.copy(prayerTimes = PrayerTimesUiState.Loading) }
+
+        viewModelScope.launch {
+            delay(1500)
+            val result = if (attempt % 2 == 1) {
+                PrayerTimesUiState.Success(samplePrayers)
+            } else {
+                PrayerTimesUiState.Error("Gagal memuat jadwal sholat. Coba lagi.")
+            }
+            _uiState.update { it.copy(prayerTimes = result) }
+        }
     }
 }
