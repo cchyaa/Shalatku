@@ -78,8 +78,10 @@ fun ShalatkuApp(viewModel: SalatKuViewModel = viewModel()) {
             2 -> TasbihScreen(
                 count = viewModel.tasbihCount,
                 rounds = viewModel.completedRounds,
+                roundSize = viewModel.roundSize,
                 onIncrement = viewModel::incrementTasbih,
                 onReset = viewModel::resetTasbih,
+                onSetRoundSize = viewModel::setRoundSize,
                 modifier = contentModifier
             )
         }

@@ -5,7 +5,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-private const val ROUND_SIZE = 33
+
 
 class SalatKuViewModel : ViewModel() {
 
@@ -13,6 +13,8 @@ class SalatKuViewModel : ViewModel() {
     var tasbihCount by mutableIntStateOf(0)
         private set
     var completedRounds by mutableIntStateOf(0)
+        private set
+    var roundSize by mutableIntStateOf(33)
         private set
 
     // --- Tracker ---
@@ -25,7 +27,7 @@ class SalatKuViewModel : ViewModel() {
 
     fun incrementTasbih() {
         tasbihCount++
-        if (tasbihCount == ROUND_SIZE) {
+        if (tasbihCount == roundSize) {
             completedRounds++
             tasbihCount = 0
         }
@@ -34,6 +36,12 @@ class SalatKuViewModel : ViewModel() {
     fun resetTasbih() {
         tasbihCount = 0
         completedRounds = 0
+    }
+
+    @JvmName("updateRoundSize")
+    fun setRoundSize(size: Int) {
+        roundSize = size
+        tasbihCount = 0
     }
 
     fun togglePrayer(name: String) {
