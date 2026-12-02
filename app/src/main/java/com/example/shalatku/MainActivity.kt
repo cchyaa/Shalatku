@@ -76,14 +76,9 @@ fun ShalatkuApp(viewModel: SalatKuViewModel = viewModel()) {
                 onRefreshPrayerTimes = viewModel::loadPrayerTimes,
                 modifier = contentModifier
             )
-            1 -> TrackerScreen(
-                prayers = uiState.prayers,
-                donePrayers = uiState.donePrayers,
-                doneCount = uiState.doneCount,
-                onToggle = viewModel::togglePrayer,
-                onClear = viewModel::clearPrayers,
-                modifier = contentModifier
-            )
+
+            1 -> TrackerTabWithDetail(viewModel, uiState, contentModifier)
+
             2 -> TasbihScreen(
                 count = uiState.tasbihCount,
                 rounds = uiState.completedRounds,
@@ -96,3 +91,6 @@ fun ShalatkuApp(viewModel: SalatKuViewModel = viewModel()) {
         }
     }
 }
+
+fun getPrayerByName(uiState: SalatKuUiState, name: String): Prayer? =
+    uiState.prayers.find { it.name == name }
