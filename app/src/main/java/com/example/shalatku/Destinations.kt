@@ -2,9 +2,8 @@ package com.example.shalatku
 
 import kotlinx.serialization.Serializable
 
-@Serializable
-object Home
-
-@Serializable
-data class PrayerDetail(val name: String)
-
+@Serializable object Home
+@Serializable object Tracker
+@Serializable object Tasbih
+@Serializable object Log
+@Serializable data class PrayerDetail(val name: String)
